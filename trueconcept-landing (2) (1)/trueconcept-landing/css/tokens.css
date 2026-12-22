@@ -1,0 +1,157 @@
+/* ==========================================================================
+   TOKENS - single source of truth for colours, type, spacing, radii, shadows.
+   Values were read directly from the Figma frame
+   "TrueConcept.ai - Landing Page v2 (Desktop 1440)".
+   ========================================================================== */
+:root {
+  /* Brand colours */
+  --color-ink: #070b14;
+  --color-navy: #0b1b3a;
+  --color-blue-600: #2f5bff;
+  --color-blue: #3b6cff;
+  --color-blue-500: #4c9bff;
+  --color-blue-700: #2563eb;
+  --color-blue-app: #3b82f6;
+  --color-cyan: #22d3ee;
+  --color-cyan-soft: #a5f3fc;
+  --color-mint: #34d399;
+  --color-mint-dark: #16a34a;
+
+  /* Light-theme surfaces and text */
+  --color-bg-light: #f6f8fc;
+  --color-white: #ffffff;
+  --color-tint: #eef2ff;
+  --color-border-light: #e4e8f1;
+  --color-text-dark: #0a1022;
+  --color-text-body: #4a5468;
+  --color-text-muted: #6b7489;
+
+  /* Dark-theme text */
+  --color-text-light: #f5f7ff;
+  --color-text-light-muted: #a9b4d0;
+  --color-text-dim: #7c88a8;
+
+  /* App-window (product UI) colours */
+  --app-bg: #10131d;
+  --app-header: #171c2b;
+  --app-card: #161b2a;
+  --app-border: #262d40;
+  --app-border-strong: #2a3147;
+  --app-input: #151a28;
+  --app-input-border: #2e3650;
+  --app-placeholder: #8a94ab;
+  --app-icon: #7c879e;
+  --pw-bg: #0f1424;
+  --pw-sidebar: #0b1020;
+
+  /* Gradients */
+  --grad-ink: linear-gradient(180deg, #070b14 0%, #0b1b3a 100%);
+  --grad-button: linear-gradient(90deg, #2f5bff 0%, #3b6cff 65%, #4c9bff 100%);
+  --grad-accent: linear-gradient(90deg, #3b6cff 0%, #22d3ee 100%);
+  --grad-accent-diag: linear-gradient(135deg, #3b6cff 0%, #22d3ee 100%);
+  --grad-hero-word: linear-gradient(90deg, #5b8cff 0%, #3bb8ff 60%, #22d3ee 100%);
+  --grad-logo: linear-gradient(135deg, #8cc2ff 0%, #4f86ff 100%);
+
+  /* Typography */
+  --font-heading: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-display: 4.5rem;     /* 72 */
+  --fs-h2: 3rem;            /* 48 */
+  --fs-h3-lg: 2rem;         /* 32 */
+  --fs-h3: 1.5rem;          /* 24 */
+  --fs-h4: 1.25rem;         /* 20 */
+  --fs-body: 1rem;          /* 16 */
+  --fs-card: 0.9375rem;     /* 15 */
+  --fs-ui: 0.875rem;        /* 14 */
+  --fs-ui-sm: 0.8125rem;    /* 13 */
+
+  --lh-body: 1.6;
+  --lh-card: 1.6;
+
+  /* Layout */
+  --container: 1200px;
+  --canvas: 1440px;
+  --section-pad-top: 100px;
+  --section-overlap: -48px;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-btn: 14px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-section: 48px;
+
+  /* Shadows */
+  --shadow-btn: 0 8px 32px -4px rgba(59, 108, 255, 0.45);
+  --shadow-card-light: 0 1px 2px rgba(10, 16, 34, 0.04), 0 8px 24px rgba(10, 16, 34, 0.05), 0 24px 48px -12px rgba(10, 16, 34, 0.06);
+  --shadow-window: 0 48px 96px rgba(0, 0, 0, 0.5), 0 0 80px rgba(59, 108, 255, 0.25);
+  --shadow-app: 0 30px 70px -10px rgba(0, 0, 0, 0.45), 0 0 80px -20px rgba(59, 107, 255, 0.25);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-reveal: 0.7s;
+}
+
+/* ==========================================================================
+   DEMO APP WINDOW THEME - dark by default, light via :has(#theme-light:checked)
+   Every colour inside .product-window comes from these variables.
+   ========================================================================== */
+.product-window {
+  --pw-win-bg: #0f1424; --pw-sidebar-bg: #0b1020; --pw-line: rgba(255, 255, 255, 0.08);
+  --pw-iconbtn-bg: rgba(255, 255, 255, 0.05); --pw-iconbtn-fg: #cbd5e1;
+  --pw-text: #f1f5f9; --pw-text-2: #94a3b8; --pw-muted: #94a3b8;
+  --pw-logo: #f5f7ff; --pw-tagline: #94a3b8; --pw-atom: #4c8dff; --pw-accent: #3b82f6; --pw-focus: #22d3ee;
+  --pw-hist-label: #94a3b8; --pw-hist-empty: #94a3b8; --pw-hist-item: #cbd5e1;
+  --pw-hist-hover: rgba(255, 255, 255, 0.06); --pw-hist-active: rgba(59, 130, 246, 0.14);
+  --pw-card-bg: rgba(255, 255, 255, 0.04); --pw-card-border: rgba(255, 255, 255, 0.1); --pw-card-text: #e5e7eb;
+  --pw-card-shadow: none; --pw-card-hover-border: rgba(76, 155, 255, 0.6); --pw-card-hover-bg: rgba(59, 108, 255, 0.1);
+  --pw-card-hover-shadow: none; --pw-card-lift: 3px;
+  --pw-input-bg: #151a28; --pw-input-border: #2e3650; --pw-input-bw: 1.2px; --pw-input-shadow: none;
+  --pw-input-icon: #7c879e; --pw-input-text: #f5f7ff; --pw-placeholder: #8a94ab;
+  --pw-input-focus: #3b82f6; --pw-input-focus-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+  --pw-foot: #8a94ab; --pw-link: #3b82f6;
+  --pw-toggle-bg: rgba(255, 255, 255, 0.04); --pw-toggle-border: rgba(255, 255, 255, 0.1); --pw-toggle-fg: #94a3b8;
+  --pw-toggle-on-bg: rgba(59, 130, 246, 0.16); --pw-toggle-on-border: rgba(59, 130, 246, 0.9);
+  --pw-toggle-on-fg: #60a5fa; --pw-toggle-on-shadow: none;
+  --pw-frame-shadow: 0 48px 96px rgba(0, 0, 0, 0.5), 0 0 80px rgba(59, 108, 255, 0.25);
+  --pw-trace-bg: #161b2a; --pw-trace-border: #262d40; --pw-row: #f5f7ff; --pw-mono: #7c88a8;
+  --pw-tick: #22d3ee; --pw-tick-bg: rgba(34, 211, 238, 0.16); --pw-ok: #34d399; --pw-ok-text: #34d399; --pw-ok-bg: rgba(52, 211, 153, 0.16);
+  --pw-ans-bg: #161b2a; --pw-ans-border: #262d40; --pw-formula-bg: rgba(7, 11, 20, 0.7);
+  --pw-formula-border: rgba(255, 255, 255, 0.08); --pw-formula-text: #f5f7ff; --pw-ans-text: #a9b4d0;
+  --pw-chip-bg: rgba(52, 211, 153, 0.14); --pw-chip-border: rgba(52, 211, 153, 0.4); --pw-chip-fg: #34d399; --pw-checks: #7c88a8;
+  --pw-dots: #7c88a8; --pw-thinking: #a9b4d0; --pw-avatar-bg: #161b2a; --pw-avatar-border: #262d40;
+  --pw-scroll: #2a3147; --pw-tip-bg: #f1f5f9; --pw-tip-fg: #0b1220;
+  --pw-tag-bg: rgba(59, 130, 246, 0.16); --pw-tag-fg: #60a5fa; --pw-disabled: 0.45;
+}
+.product-window:has(#theme-light:checked) {
+  --pw-win-bg: #f6f8fc; --pw-sidebar-bg: #ffffff; --pw-line: #e3e8f2;
+  --pw-iconbtn-bg: #eef2f8; --pw-iconbtn-fg: #475569;
+  --pw-text: #0b1220; --pw-text-2: #475569; --pw-muted: #64748b;
+  --pw-logo: #0b1220; --pw-tagline: #64748b; --pw-atom: #3b6cff; --pw-accent: #3b6cff; --pw-focus: #2f5bff;
+  --pw-hist-label: #64748b; --pw-hist-empty: #64748b; --pw-hist-item: #334155;
+  --pw-hist-hover: #eef2f8; --pw-hist-active: #e8eeff;
+  --pw-card-bg: #ffffff; --pw-card-border: #e3e8f2; --pw-card-text: #0b1220;
+  --pw-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --pw-card-hover-border: rgba(59, 108, 255, 0.5); --pw-card-hover-bg: #ffffff;
+  --pw-card-hover-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 36px rgba(59, 108, 255, 0.16); --pw-card-lift: 2px;
+  --pw-input-bg: #ffffff; --pw-input-border: #d8e0ee; --pw-input-bw: 1px; --pw-input-shadow: 0 8px 28px rgba(59, 108, 255, 0.1);
+  --pw-input-icon: #64748b; --pw-input-text: #0b1220; --pw-placeholder: #64748b;
+  --pw-input-focus: #3b6cff; --pw-input-focus-shadow: 0 0 0 3px rgba(59, 108, 255, 0.16), 0 8px 28px rgba(59, 108, 255, 0.1);
+  --pw-foot: #64748b; --pw-link: #2f5bff;
+  --pw-toggle-bg: #eef2f8; --pw-toggle-border: #e3e8f2; --pw-toggle-fg: #475569;
+  --pw-toggle-on-bg: #ffffff; --pw-toggle-on-border: #3b6cff; --pw-toggle-on-fg: #2f5bff;
+  --pw-toggle-on-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  --pw-frame-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+  --pw-trace-bg: #f1f5fb; --pw-trace-border: #e3e8f2; --pw-row: #0b1220; --pw-mono: #475569;
+  --pw-tick: #0f9d6b; --pw-tick-bg: #e6f8f0; --pw-ok: #0f9d6b; --pw-ok-text: #0a7a53; --pw-ok-bg: #e6f8f0;
+  --pw-ans-bg: #ffffff; --pw-ans-border: #e3e8f2; --pw-formula-bg: #eef3fb;
+  --pw-formula-border: #e3e8f2; --pw-formula-text: #0b1220; --pw-ans-text: #334155;
+  --pw-chip-bg: #e6f8f0; --pw-chip-border: #a8e6cc; --pw-chip-fg: #0a7a53; --pw-checks: #64748b;
+  --pw-dots: #94a3b8; --pw-thinking: #64748b; --pw-avatar-bg: #ffffff; --pw-avatar-border: #e3e8f2;
+  --pw-scroll: #cbd5e1; --pw-tip-bg: #0b1220; --pw-tip-fg: #ffffff;
+  --pw-tag-bg: #e8eeff; --pw-tag-fg: #2f5bff;
+}

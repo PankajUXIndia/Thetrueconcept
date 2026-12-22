@@ -1,0 +1,145 @@
+/* ==========================================================================
+   BASE - reset, typography, layout container and utilities
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  width: 100%;
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--color-ink);
+  color: var(--color-text-body);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 500; }
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 16px; top: -64px; z-index: 100;
+  padding: 10px 16px; border-radius: var(--radius-sm);
+  background: var(--color-white); color: var(--color-text-dark); font-weight: 600;
+}
+.skip-link:focus { top: 8px; }
+
+/* Layout ------------------------------------------------------------------ */
+.container {
+  width: min(var(--container), 100% - 48px);
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--section-overlap);
+  padding: var(--section-pad-top) 120px 150px;
+  border-radius: var(--radius-section) var(--radius-section) 0 0;
+}
+.section--first { margin-top: 0; }
+.section--tall-bottom { padding-bottom: 168px; }
+
+.section__inner {
+  position: relative;
+  z-index: 1;
+  width: min(var(--container), 100%);
+  margin-inline: auto;
+}
+
+/* Themes */
+.theme-dark { background: var(--grad-ink); color: var(--color-text-light-muted); }
+.theme-light { background: var(--color-white); color: var(--color-text-body); }
+
+/* Decorative backgrounds -------------------------------------------------- */
+.bg-grid,
+.bg-glow { position: absolute; pointer-events: none; z-index: 0; }
+
+.bg-grid {
+  top: 0; left: 0; right: 0;
+  height: var(--grid-h, 1400px);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, var(--grid-a, 0.045)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, var(--grid-a, 0.045)) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: calc(50% - 720px) 0;
+}
+
+.bg-glow {
+  left: calc(50% - 720px + var(--x, 0px));
+  top: var(--y, 0px);
+  width: var(--w, 500px);
+  height: var(--h, 500px);
+  border-radius: 50%;
+  background: var(--glow, rgba(59, 108, 255, 0.3));
+  filter: blur(var(--blur, 100px));
+}
+
+/* Gradient border utility (1px by default) -------------------------------- */
+.gborder { position: relative; }
+.gborder::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: var(--gb-w, 1px);
+  background: var(--gb-bg, linear-gradient(135deg, #3b6cff, #22d3ee));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Icons: sized and coloured by the parent via currentColor ---------------- */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: var(--icon-size, 1em);
+  height: var(--icon-size, 1em);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Gradient text */
+.text-grad {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
